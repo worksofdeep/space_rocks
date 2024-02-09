@@ -7,6 +7,8 @@
 radius = 30.4138
 
 [node name="Player" type="RigidBody2D"]
+linear_damp = 1.0
+angular_damp = 5.0
 script = ExtResource("1_uhpun")
 
 [node name="Sprite2D" type="Sprite2D" parent="."]

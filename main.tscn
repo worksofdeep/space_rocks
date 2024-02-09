@@ -1,9 +1,19 @@
-[gd_scene load_steps=3 format=3 uid="uid://cnuy6civ4aqcq"]
+[gd_scene load_steps=6 format=3 uid="uid://cnuy6civ4aqcq"]
 
 [ext_resource type="Texture2D" uid="uid://cgn376hi1nk33" path="res://assets/space_background.png" id="1_10bvt"]
+[ext_resource type="Script" path="res://main.gd" id="1_55kl6"]
+[ext_resource type="PackedScene" uid="uid://bjawp4tomdpcr" path="res://rock.tscn" id="2_6yd1s"]
 [ext_resource type="PackedScene" uid="uid://dxwhe5xt0qyyk" path="res://player.tscn" id="2_yrx8r"]
 
+[sub_resource type="Curve2D" id="Curve2D_0adb2"]
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1144, 0, 0, 0, 0, 0, 1144, 640, 0, 0, 0, 0, 0, 632, 0, 0, 0, 0, 0, 0)
+}
+point_count = 5
+
 [node name="Main" type="Node"]
+script = ExtResource("1_55kl6")
+rock_scene = ExtResource("2_6yd1s")
 
 [node name="Background" type="Sprite2D" parent="."]
 texture_filter = 1
@@ -12,3 +22,8 @@ texture = ExtResource("1_10bvt")
 
 [node name="Player" parent="." instance=ExtResource("2_yrx8r")]
 texture_filter = 1
+
+[node name="RockPath" type="Path2D" parent="."]
+curve = SubResource("Curve2D_0adb2")
+
+[node name="RockSpawn" type="PathFollow2D" parent="RockPath"]

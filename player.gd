@@ -10,8 +10,10 @@ var state = INIT
 var thrust = Vector2.ZERO # force
 var rotation_dir = 0 	# direction
 
+var screensize = Vector2.ZERO
 
 func _ready():
+	screensize = get_viewport_rect().size
 	change_state(ALIVE)
 	
 	
@@ -43,3 +45,14 @@ func get_input():
 func _physics_process(delta):
 	constant_force = thrust
 	constant_torque = rotation_dir * spin_power
+	
+func _integrate_forces(physcis_state):
+	var xform = physcis_state.transform
+	xform.origin.x = wrapf(xform.origin.x, 0, screensize.x)
+	xform.origin.y = wrapf(xform.origin.y , 0, screensize.y)
+	physcis_state.transform = xform
+	
+	
+	
+	
+	

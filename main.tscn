@@ -1,0 +1,14 @@
+[gd_scene load_steps=3 format=3 uid="uid://cnuy6civ4aqcq"]
+
+[ext_resource type="Texture2D" uid="uid://cgn376hi1nk33" path="res://assets/space_background.png" id="1_10bvt"]
+[ext_resource type="PackedScene" uid="uid://dxwhe5xt0qyyk" path="res://player.tscn" id="2_yrx8r"]
+
+[node name="Main" type="Node"]
+
+[node name="Background" type="Sprite2D" parent="."]
+texture_filter = 1
+position = Vector2(575, 337)
+texture = ExtResource("1_10bvt")
+
+[node name="Player" parent="." instance=ExtResource("2_yrx8r")]
+texture_filter = 1

@@ -1,7 +1,8 @@
-[gd_scene load_steps=4 format=3 uid="uid://dxwhe5xt0qyyk"]
+[gd_scene load_steps=5 format=3 uid="uid://dxwhe5xt0qyyk"]
 
 [ext_resource type="Texture2D" uid="uid://bci4jrflf3r0n" path="res://assets/player_ship.png" id="1_1s4q7"]
 [ext_resource type="Script" path="res://player.gd" id="1_uhpun"]
+[ext_resource type="PackedScene" uid="uid://c1vw8oi7p4rx4" path="res://bullet.tscn" id="2_45e8o"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_ofq31"]
 radius = 30.4138
@@ -10,6 +11,7 @@ radius = 30.4138
 linear_damp = 1.0
 angular_damp = 5.0
 script = ExtResource("1_uhpun")
+bullet_scene = ExtResource("2_45e8o")
 
 [node name="Sprite2D" type="Sprite2D" parent="."]
 rotation = 1.5708
@@ -18,3 +20,12 @@ texture = ExtResource("1_1s4q7")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
 shape = SubResource("CircleShape2D_ofq31")
+
+[node name="Muzzle" type="Marker2D" parent="."]
+position = Vector2(50, 0)
+
+[node name="GunCooldown" type="Timer" parent="."]
+one_shot = true
+autostart = true
+
+[connection signal="timeout" from="GunCooldown" to="." method="_on_gun_cooldown_timeout"]

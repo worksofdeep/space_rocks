@@ -12,10 +12,15 @@ var rotation_dir = 0 	# direction
 
 var screensize = Vector2.ZERO
 
+@export var bullet_scene : PackedScene
+@export var fire_rate = 0.25
+var can_shoot = true
+
 func _ready():
 	screensize = get_viewport_rect().size
-	# position = screensize / 2 # place in center
+	position = screensize / 2 # place in center
 	change_state(ALIVE)
+	$GunCooldown.wait_time = fire_rate
 	
 	
 func change_state(new_state):
@@ -42,6 +47,8 @@ func get_input():
 	
 	rotation_dir = Input.get_axis("rotate_left","rotate_right")
 	
+	if Input.is_action_pressed("shoot") and can_shoot:
+		shoot()
 
 func _physics_process(delta):
 	constant_force = thrust
@@ -53,7 +60,14 @@ func _integrate_forces(physcis_state):
 	xform.origin.y = wrapf(xform.origin.y , 0, screensize.y)
 	physcis_state.transform = xform
 	
-	
-	
-	
-	
+func shoot():
+	if state == INVULNERABLE:
+		return
+	can_shoot = false
+	$GunCooldown.start()
+	var b = bullet_scene.instantiate()
+	get_tree().root.add_child(b)
+	b.start($Muzzle.global_transform)
+
+func _on_gun_cooldown_timeout():
+	can_shoot = true

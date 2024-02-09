@@ -14,6 +14,7 @@ var screensize = Vector2.ZERO
 
 func _ready():
 	screensize = get_viewport_rect().size
+	# position = screensize / 2 # place in center
 	change_state(ALIVE)
 	
 	

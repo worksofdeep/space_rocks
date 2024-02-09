@@ -1,5 +1,7 @@
 extends RigidBody2D
 
+signal exploded
+
 var screensize = Vector2.ZERO
 var size
 var radius
@@ -16,6 +18,7 @@ func start(_position, _velocity, _size):
 	$CollisionShape2D.shape = shape
 	linear_velocity = _velocity
 	angular_velocity = randf_range(-PI, PI)
+	$ExplosionNode.scale = Vector2.ONE * 0.75 * size
 
 
 func _integrate_forces(physics_state):
@@ -23,3 +26,17 @@ func _integrate_forces(physics_state):
 	xform.origin.x = wrapf(xform.origin.x, 0 - radius, screensize.x + radius)
 	xform.origin.y = wrapf(xform.origin.y, 0 - radius, screensize.y + radius)
 	physics_state.transform = xform
+	
+func explode():
+	$CollisionShape2D.set_deferred("disabled", true)
+	$Sprite2D.hide()
+	$ExplosionNode/AnimationPlayer.play("explosion")
+	$ExplosionNode.show()
+	exploded.emit(size, radius, position, linear_velocity)
+	linear_velocity = Vector2.ZERO
+	angular_velocity = 0
+	await $ExplosionNode/AnimationPlayer.animation_finished
+	queue_free()
+	
+	
+	

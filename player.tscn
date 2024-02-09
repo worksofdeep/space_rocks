@@ -1,0 +1,16 @@
+[gd_scene load_steps=3 format=3 uid="uid://dxwhe5xt0qyyk"]
+
+[ext_resource type="Texture2D" uid="uid://bci4jrflf3r0n" path="res://assets/player_ship.png" id="1_1s4q7"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_ofq31"]
+radius = 30.4138
+
+[node name="Player" type="RigidBody2D"]
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+rotation = 1.5708
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("1_1s4q7")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_ofq31")

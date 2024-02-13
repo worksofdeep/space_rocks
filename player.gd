@@ -104,3 +104,19 @@ func reset():
 	
 func _on_invulnerability_timer_timeout():
 	change_state(ALIVE)
+
+
+func _on_body_entered(body):
+	if body.is_in_group("rocks"):
+		body.explode()
+		lives -= 1
+		explode()
+		
+func explode():
+	$ExplosionNode.show()
+	$ExplosionNode/AnimationPlayer.play("explosion")
+	await $ExplosionNode/AnimationPlayer.animation_finished
+	$ExplosionNode.hide()
+		
+		
+		

@@ -1,8 +1,9 @@
-[gd_scene load_steps=5 format=3 uid="uid://dxwhe5xt0qyyk"]
+[gd_scene load_steps=6 format=3 uid="uid://dxwhe5xt0qyyk"]
 
 [ext_resource type="Texture2D" uid="uid://bci4jrflf3r0n" path="res://assets/player_ship.png" id="1_1s4q7"]
 [ext_resource type="Script" path="res://player.gd" id="1_uhpun"]
 [ext_resource type="PackedScene" uid="uid://c1vw8oi7p4rx4" path="res://bullet.tscn" id="2_45e8o"]
+[ext_resource type="PackedScene" uid="uid://b7ajf7aeyq3pl" path="res://explosion.tscn" id="4_vsev8"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_ofq31"]
 radius = 30.4138
@@ -28,4 +29,12 @@ position = Vector2(50, 0)
 one_shot = true
 autostart = true
 
+[node name="ExplosionNode" parent="." instance=ExtResource("4_vsev8")]
+visible = false
+
+[node name="InvulnerabilityTimer" type="Timer" parent="."]
+wait_time = 2.0
+one_shot = true
+
 [connection signal="timeout" from="GunCooldown" to="." method="_on_gun_cooldown_timeout"]
+[connection signal="timeout" from="InvulnerabilityTimer" to="." method="_on_invulnerability_timer_timeout"]

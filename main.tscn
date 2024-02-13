@@ -1,9 +1,10 @@
-[gd_scene load_steps=6 format=3 uid="uid://cnuy6civ4aqcq"]
+[gd_scene load_steps=7 format=3 uid="uid://cnuy6civ4aqcq"]
 
 [ext_resource type="Texture2D" uid="uid://cgn376hi1nk33" path="res://assets/space_background.png" id="1_10bvt"]
 [ext_resource type="Script" path="res://main.gd" id="1_55kl6"]
 [ext_resource type="PackedScene" uid="uid://bjawp4tomdpcr" path="res://rock.tscn" id="2_6yd1s"]
 [ext_resource type="PackedScene" uid="uid://dxwhe5xt0qyyk" path="res://player.tscn" id="2_yrx8r"]
+[ext_resource type="PackedScene" uid="uid://d2bcjv87duc76" path="res://hud.tscn" id="5_bh0o4"]
 
 [sub_resource type="Curve2D" id="Curve2D_0adb2"]
 _data = {
@@ -27,3 +28,7 @@ texture_filter = 1
 curve = SubResource("Curve2D_0adb2")
 
 [node name="RockSpawn" type="PathFollow2D" parent="RockPath"]
+
+[node name="HUD" parent="." instance=ExtResource("5_bh0o4")]
+
+[connection signal="start_game" from="HUD" to="." method="new_game"]

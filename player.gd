@@ -1,5 +1,7 @@
 extends RigidBody2D
 
+signal lives_changed
+signal dead
 
 enum { INIT, ALIVE, INVULNERABLE, DEAD }
 var state = INIT
@@ -15,6 +17,17 @@ var screensize = Vector2.ZERO
 @export var bullet_scene : PackedScene
 @export var fire_rate = 0.25
 var can_shoot = true
+
+var reset_pos = false
+var lives = 0: set = set_lives
+
+func set_lives(value):
+	lives = value
+	lives_changed.emit(lives)
+	if lives < 0:
+		change_state(DEAD)
+	else:
+		change_state(INVULNERABLE)
 
 func _ready():
 	screensize = get_viewport_rect().size
@@ -60,6 +73,10 @@ func _integrate_forces(physcis_state):
 	xform.origin.y = wrapf(xform.origin.y , 0, screensize.y)
 	physcis_state.transform = xform
 	
+	if reset_pos:
+		physcis_state.transform.origin = screensize / 2
+		reset_pos = false
+	
 func shoot():
 	if state == INVULNERABLE:
 		return
@@ -71,3 +88,11 @@ func shoot():
 
 func _on_gun_cooldown_timeout():
 	can_shoot = true
+	
+func reset():
+	reset_pos = true
+	$Sprite2D.show()
+	lives = 3
+	change_state(ALIVE)
+	
+	
